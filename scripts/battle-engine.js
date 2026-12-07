@@ -173,6 +173,7 @@ export function distributeLosses(units, totalLoss, options = {}) {
       vulnerability: Math.max(0, Number(unit.vulnerability ?? 1)),
       luckyDie: Math.max(0, Math.floor(Number(unit.luckyDie ?? 0))),
       fragile: Boolean(unit.fragile),
+      undeadFortitude: Boolean(unit.undeadFortitude),
       losses: 0,
     };
   });
@@ -265,6 +266,12 @@ export function distributeLosses(units, totalLoss, options = {}) {
 
     // Fragile: ogni perdita di truppa conta il doppio.
     if (row.fragile) troopLosses = Math.min(row.troops, troopLosses * 2);
+
+    // Undead Fortitude: quando l'unità verrebbe azzerata, 1d6; con 4+ resta a 1 truppa.
+    if (row.undeadFortitude && row.troops > 0 && troopLosses >= row.troops) {
+      const roll = 1 + Math.floor(rng() * 6);
+      if (roll >= 4) troopLosses = Math.max(0, row.troops - 1);
+    }
 
     const losses = Math.min(
       row.effective,

@@ -130,7 +130,8 @@
         "evasive": "Evasive",
         "swarm": "Swarm (CR ridotto con HP bassi)",
         "fragile": "Fragile (perdite ×2)",
-        "strong": "Strong (aumenta le perdite nemiche)"
+        "strong": "Strong (aumenta le perdite nemiche)",
+        "undeadFortitude": "Undead Fortitude (1d6, 4+ salva 1 truppa)"
       }
     },
     "battle": {

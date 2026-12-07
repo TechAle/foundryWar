@@ -441,6 +441,9 @@ async function resolveEntries(state = getWarState()) {
     entry.strong = entry.abilities.some(
       (ability) => ability.enabled && ability.type === "strong",
     );
+    entry.undeadFortitude = entry.abilities.some(
+      (ability) => ability.enabled && ability.type === "undeadFortitude",
+    );
 
     const lucky = entry.abilities.find(
       (ability) => ability.enabled && ability.type === "lucky",
@@ -619,6 +622,7 @@ function buildBattle(entries, state) {
       luckyDie: entry.luckyDie ?? 0,
       fragile: Boolean(entry.fragile),
       strong: Boolean(entry.strong),
+      undeadFortitude: Boolean(entry.undeadFortitude),
     });
   }
 

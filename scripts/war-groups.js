@@ -19,6 +19,7 @@ export const ABILITY_TYPES = [
   { id: "swarm", labelKey: "FOUNDRY-WAR.groups.type.swarm" },
   { id: "fragile", labelKey: "FOUNDRY-WAR.groups.type.fragile" },
   { id: "strong", labelKey: "FOUNDRY-WAR.groups.type.strong" },
+  { id: "undeadFortitude", labelKey: "FOUNDRY-WAR.groups.type.undeadFortitude" },
 ];
 
 export function getGroups() {
