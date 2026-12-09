@@ -21,7 +21,7 @@ Ho scritto un modulo che porta quello stato dentro la piattaforma, uguale per tu
 
 ## Il mio ruolo
 
-Progetto personale, scritto interamente da me: architettura, motore di simulazione, interfaccia, economia, validazione e release. Sono circa 6.900 righe di JavaScript senza nessuna dipendenza npm.
+Progetto personale, scritto interamente da me: architettura, motore di simulazione, interfaccia, economia, validazione e release. Sono circa 6.900 righe di JavaScript senza nessuna dipendenza npm. Lo usiamo ogni settimana nella campagna per cui l'ho scritto.
 
 ## Screenshot
 
