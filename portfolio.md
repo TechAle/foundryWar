@@ -1,6 +1,6 @@
 ---
 name: Foundry War
-tagline: Applicazione collaborativa in tempo reale, dentro Foundry VTT
+tagline: Sincronizzato in tempo reale
 description: Modulo per Foundry VTT, la piattaforma più usata per giocare di ruolo online. Porta dentro l'applicazione un pannello condiviso, l'economia del forte e una simulazione delle battaglie, con lo stesso stato per tutti i client.
 highlight: Progetto personale · 6.900 righe · sync in tempo reale
 stack:
