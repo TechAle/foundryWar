@@ -1,8 +1,8 @@
 ---
 name: Foundry War
-tagline: Guerra ed economia per Foundry VTT
-description: Modulo Foundry VTT v13 con pannello di guerra condiviso, classi e abilità personalizzabili, simulazione delle battaglie ed economia del forte, sincronizzati in tempo reale tra i client.
-highlight: Progetto personale · sync in tempo reale
+tagline: Stato condiviso in tempo reale su Foundry VTT
+description: Modulo per Foundry VTT, la piattaforma più usata per giocare di ruolo online. Porta dentro l'applicazione un pannello condiviso, l'economia del forte e una simulazione delle battaglie, con lo stesso stato per tutti i client.
+highlight: Progetto personale · 5.300 righe · sync in tempo reale
 stack:
   - JavaScript
   - Node.js
@@ -15,11 +15,13 @@ status: active
 
 ## Contesto
 
-In una campagna D&D giocata su Foundry VTT, la guerra e l'economia del forte finivano su fogli di calcolo e chat: il GM aggiornava, i giocatori chiedevano, e lo stato si perdeva tra un riavvio e l'altro. Volevo che il pannello di guerra, le classi, la simulazione delle battaglie e l'economia vivessero dentro Foundry, con lo stesso stato per tutti.
+Foundry VTT è una piattaforma collaborativa per giochi di ruolo online: master e giocatori vedono la stessa mappa, gli stessi personaggi e lo stesso stato, ognuno dal proprio computer. Nella mia campagna la guerra e l'economia del forte vivevano fuori, su fogli di calcolo e chat: il master aggiornava, i giocatori chiedevano, e lo stato si perdeva tra un riavvio e l'altro.
+
+Ho scritto un modulo che porta quello stato dentro la piattaforma, uguale per tutti. Il problema tecnico è lo stesso di molte applicazioni collaborative: più client che modificano gli stessi dati, un solo stato che deve restare coerente, e nessuna copia locale da riconciliare.
 
 ## Il mio ruolo
 
-Progetto personale, scritto interamente da me: architettura, motore di simulazione, pannello, economia, validazione e release. Sono circa 6.900 righe di JavaScript senza nessuna dipendenza npm: circa 5.300 nel modulo che si installa e il resto nel simulatore e negli strumenti di validazione.
+Progetto personale, scritto interamente da me: architettura, motore di simulazione, interfaccia, economia, validazione e release. Sono circa 6.900 righe di JavaScript senza nessuna dipendenza npm: circa 5.300 nel modulo che si installa, il resto nel simulatore e negli strumenti di validazione.
 
 ## Screenshot
 
@@ -32,29 +34,29 @@ Progetto personale, scritto interamente da me: architettura, motore di simulazio
 
 ## Cosa fa
 
-- **Pannello di guerra condiviso**: alleati e nemici, CR, HP, gruppo e abilità; i token si aggiungono dal Token HUD, con split del token per il GM.
-- **Classi e abilità personalizzabili**: Taunt, Resistant, Buff/Debuff, Lucky, Evasive, Swarm, Fragile e Strong, gestite dal menu della scheda.
-- **Simulazione battaglie**: motore puro, grafico degli esiti, tiro 0–100, distribuzione e applicazione delle perdite.
-- **Economia del forte**: risorse, lavoratori, esercito, fortificazioni, macchine d'assalto, commercio, spedizioni e battaglie, con registro eventi condiviso.
-- **Sync in tempo reale**: world setting più socket, log inclusi; i giocatori senza permessi passano la richiesta al GM.
-- **Comandi**: `/war` e API per macro (`game.foundryWar.*`).
+- **Pannello condiviso**: alleati e nemici con CR, punti ferita, gruppo e abilità, aggiornati in tempo reale per tutti; le unità si aggiungono trascinandole dall'interfaccia della piattaforma.
+- **Classi e abilità personalizzabili**: Taunt, Resistant, Buff/Debuff, Lucky, Evasive, Swarm, Fragile e Strong, gestite da un menu di configurazione.
+- **Simulazione delle battaglie**: motore di calcolo separato dall'interfaccia, con esito, distribuzione delle perdite e grafico dei possibili risultati.
+- **Economia del forte**: risorse, lavoratori, esercito, fortificazioni, commercio, spedizioni e battaglie, con un registro eventi condiviso.
+- **Sincronizzazione**: stato unico sul master e notifiche via socket a tutti i client, log compresi; chi non ha i permessi inoltra la richiesta al master invece di scrivere.
+- **Comandi**: `/war` in chat e API per le macro, per chi vuole automatizzare.
 
 ## Architettura
 
-È un modulo Foundry VTT v13 senza build step: `module.json` dichiara un solo entry point ES module, `scripts/module.js`, che carica pannello, configurazione, classi, economia e motore di battaglia. Lo stato per unità vive nei flag dell'attore (`actor.flags["foundry-war"].war`), quello condiviso nella world setting; un socket propaga le modifiche a tutti i client.
+È un modulo senza build step: un manifest dichiara un solo entry point ES module che carica pannello, configurazione, classi, economia e motore di battaglia. Lo stato delle singole unità vive nei dati dell'attore, quello condiviso in un'impostazione di mondo, cioè lo stato unico della campagna; un socket propaga le modifiche a tutti i client.
 
-Il motore delle battaglie è puro e vive in `scripts/battle-engine.js`; `sim/run.mjs` lo esegue da Node senza Foundry e genera un report HTML interattivo, con slider per truppe e CR, grafico delle probabilità e delle perdite medie. `tools/validate.mjs` controlla manifest, moduli ES, lingue e file dichiarati, mentre due workflow GitHub Actions eseguono il check a ogni push e pubblicano la release con `module.zip` e `module.json`.
+Il motore delle battaglie è puro e non importa nulla della piattaforma: si esegue da Node con un runner che genera un report HTML interattivo, con slider per truppe e CR, grafico delle probabilità e delle perdite medie. Uno script di validazione controlla manifest, moduli ES, lingue e file dichiarati, mentre due workflow di integrazione continua eseguono i controlli a ogni push e pubblicano la release con l'archivio installabile.
 
 ## Scelte tecniche
 
-- **Niente build step**: ES module nativi, così il modulo si installa dal manifest GitHub senza toolchain e senza `node_modules`.
-- **World setting come fonte di verità**: un solo stato condiviso, niente merge di copie locali; il socket serve a propagare, non a tenere allineati duplicati.
-- **Motore puro separato dalla UI**: la simulazione non importa nulla di Foundry, quindi si esegue da CLI e si può misurare. È la parte che mi ha dato più soddisfazione progettare.
-- **Statistica invece di forza bruta**: conversioni CR in truppe effettive, jitter log-normale troncato, un parametro per il caos e uno per l'imprevedibilità dello scontro; sopra le 2.000 truppe la simulazione scala i due lati mantenendo i rapporti, per non generare decine di migliaia di round.
-- **Release automatica**: un tag `v*` aggiorna versione e URL nel manifest, valida e pubblica lo zip, così l'installazione negli aggiornamenti di Foundry funziona senza passaggi manuali.
+- **Un solo stato condiviso**: niente copie locali da fondere. Il socket propaga le modifiche, non tiene allineati duplicati, e questo elimina alla radice la classe di bug più fastidiosa in un'applicazione collaborativa.
+- **Motore puro separato dall'interfaccia**: la simulazione non dipende dalla piattaforma, quindi si esegue da riga di comando e si può misurare. È la scelta che mi ha dato più soddisfazione, perché ha trasformato una funzione dell'interfaccia in qualcosa di verificabile.
+- **Niente build step**: moduli ES nativi, così l'installazione non richiede toolchain né `node_modules`, e chi scarica il modulo non deve compilare niente.
+- **Statistica invece di forza bruta**: conversione del CR in truppe effettive, variazione casuale controllata da un parametro, imprevedibilità dello scontro controllata da un altro; sopra le 2.000 truppe la simulazione scala i due lati mantenendo i rapporti, per non generare decine di migliaia di round.
+- **Release automatica**: un tag aggiorna versione e URL nel manifest, valida e pubblica l'archivio, così gli aggiornamenti funzionano senza passaggi manuali.
 
 ## Stato e limiti
 
 Il modulo è attivo e alla versione 0.17.0, installabile da GitHub Releases su Foundry VTT v13 (verificato su 13.351). Funzionano pannello, classi, economia, simulazione e sincronizzazione, con interfaccia in italiano e inglese.
 
-I limiti sono quelli di Foundry: serve il GM per le modifiche condivise e il modulo è pensato per la campagna, non per un uso generico. La validazione controlla struttura e manifest, ma la logica di gioco non ha test automatici: il motore è coperto dalle simulazioni, il resto è verificato giocando.
+I limiti sono quelli di un progetto personale per la mia campagna: serve il master per le modifiche condivise e non è pensato per un uso generico o commerciale. La validazione controlla struttura e manifest, ma la logica di gioco non ha test automatici: il motore è coperto dalle simulazioni, il resto è verificato giocando.
