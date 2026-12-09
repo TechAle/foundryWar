@@ -21,7 +21,7 @@ Ho scritto un modulo che porta quello stato dentro la piattaforma, uguale per tu
 
 ## Il mio ruolo
 
-Progetto personale, scritto interamente da me: architettura, motore di simulazione, interfaccia, economia, validazione e release. Sono circa 6.900 righe di JavaScript senza nessuna dipendenza npm: circa 5.300 nel modulo che si installa, il resto nel simulatore e negli strumenti di validazione.
+Progetto personale, scritto interamente da me: architettura, motore di simulazione, interfaccia, economia, validazione e release. Sono circa 6.900 righe di JavaScript senza nessuna dipendenza npm: circa 5.300 nel modulo che si installa e altre 1.500 nel simulatore e negli strumenti di validazione.
 
 ## Screenshot
 
