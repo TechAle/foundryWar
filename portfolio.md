@@ -7,6 +7,7 @@ stack:
   - JavaScript
   - Node.js
   - GitHub Actions
+languages: [JavaScript]
 types: [API, game, tool]
 priority: 2
 status: active
