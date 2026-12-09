@@ -5,12 +5,9 @@ description: Modulo Foundry VTT v13 con pannello di guerra condiviso, classi e a
 highlight: Foundry VTT v13 · sync in tempo reale
 stack:
   - JavaScript
-  - Foundry VTT
-  - HTML
-  - CSS
   - Node.js
   - GitHub Actions
-types: [frontend, game, tool]
+types: [API, game, tool]
 priority: 2
 status: active
 ---
