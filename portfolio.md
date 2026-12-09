@@ -34,7 +34,7 @@ Progetto personale, scritto interamente da me: architettura, motore di simulazio
 
 ## Cosa fa
 
-- **Pannello condiviso**: alleati e nemici con CR, punti ferita, gruppo e abilità, aggiornati in tempo reale per tutti; le unità si aggiungono trascinandole dall'interfaccia della piattaforma.
+- **Pannello condiviso**: alleati e nemici con CR, punti ferita, gruppo e abilità, aggiornati in tempo reale per tutti; le unità si aggiungono dall'interfaccia del token, con split del token per il master.
 - **Classi e abilità personalizzabili**: Taunt, Resistant, Buff/Debuff, Lucky, Evasive, Swarm, Fragile e Strong, gestite da un menu di configurazione.
 - **Simulazione delle battaglie**: motore di calcolo separato dall'interfaccia, con esito, distribuzione delle perdite e grafico dei possibili risultati.
 - **Economia del forte**: risorse, lavoratori, esercito, fortificazioni, commercio, spedizioni e battaglie, con un registro eventi condiviso.
