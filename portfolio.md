@@ -9,7 +9,7 @@ stack:
   - GitHub Actions
 languages: [JavaScript]
 types: [API, game, tool]
-priority: 2
+priority: 3
 status: active
 ---
 
