@@ -12,6 +12,7 @@ types: [API, game, tool]
 priority: 3
 status: active
 start_date: 2026-11
+end_date:
 ---
 
 ## Contesto
