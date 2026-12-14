@@ -1,19 +1,20 @@
 ---
 name: Foundry War
-tagline: Applicazione collaborativa in tempo reale, dentro Foundry VTT
-description: Modulo per Foundry VTT, la piattaforma più usata per giocare di ruolo online. Porta dentro l'applicazione un pannello condiviso, l'economia del forte e una simulazione delle battaglie, con lo stesso stato per tutti i client.
-highlight: Sincronizzato in tempo reale
+tagline: Un modulo Foundry con stato condiviso in tempo reale
+description: Modulo per Foundry VTT con pannello condiviso, economia del forte e simulazione delle battaglie sincronizzati su tutti i client. 6.900 righe di JavaScript senza dipendenze, con il motore di simulazione separato dall'interfaccia.
+highlight: Stato condiviso · 6.900 righe · zero dipendenze
 stack:
-  - JavaScript
-  - Node.js
-  - GitHub Actions
-languages: [JavaScript]
-types: [API, game, tool]
+  linguaggi: [JavaScript]
+  backend: [Node.js]
+  devops: [GitHub Actions]
+types: [api, game, tool]
 priority: 3
 status: active
 start_date: 2026-11
 end_date:
 ---
+
+Più client che modificano gli stessi dati e un solo stato che deve restare coerente, senza copie locali da riconciliare.
 
 ## Contesto
 
